@@ -34,6 +34,7 @@ function render() {
 render();                                  // initial render call.
 ```
 ![anim-1](img/anim-1.gif)
+
 (animated gif)  
 see [example](https://goessner.github.io/g2/examples/anim-1.html)
 
@@ -110,5 +111,6 @@ function render(time) {
 render(); 
 ```
 ![anim-3](img/anim-3.gif)
+
 (animated gif)   
 see [example](https://goessner.github.io/g2/examples/anim-3.html)
