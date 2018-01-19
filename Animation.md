@@ -21,20 +21,19 @@ let phi = 0;
 function render() {
     const x=x0+r*Math.sin(phi),y=y0+r*Math.cos(phi);
     // draw pendulum ...
-    g.del()                                 // delete all commands in the queue ...
-        .clr()                              // clear the renderers viewport ...
+    g.del()                                // delete all commands in the queue ...
+        .clr()                             // clear the renderers viewport ...
         .ply({pts:[44,40,56,40,x0,y0],closed:true,fs:"#ddd"})
-        .lin({x1:x0,y1:y0,x2:x,y2:y,lw:3})  // pendulum begins ..
-        .cir({x:x0,y:y0,r:3,fs:"#ddd"})     // .. and ends here.
+        .lin({x1:x0,y1:y0,x2:x,y2:y,lw:3}) // pendulum begins ..
+        .cir({x:x0,y:y0,r:3,fs:"#ddd"})    // .. and ends here.
         .cir({x:x,y:y,r:8,fs:"#ddd"})
         .exe(ctx);
-    phi += dphi;                            // increment angle ...
-    requestAnimationFrame(render);          // requedst browser to call 'render' again ...
+    phi += dphi;                           // increment angle ...
+    requestAnimationFrame(render);         // requedst browser to call 'render' again ...
 }
-render();                                   // initial render call.
+render();                                  // initial render call.
 ```
 ![anim-1](img/anim-1.gif)
-
 (animated gif)  
 see [example](https://goessner.github.io/g2/examples/anim-1.html)
 
@@ -111,6 +110,5 @@ function render(time) {
 render(); 
 ```
 ![anim-3](img/anim-3.gif)
-
 (animated gif)   
 see [example](https://goessner.github.io/g2/examples/anim-3.html)
