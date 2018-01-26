@@ -24,10 +24,10 @@ Let's look at a simple example drawing a triangle first.
 const g = g2();                      // create g2 command queue object.
 
 g.p()                               // begin path
-      .m({x:10, y:10})                // first point 
-      .l({x:90, y:10})                // second point
-      .l({x:50, y:90})                // third point
-  .z()                            // close path
+      .m({x:10, y:10})              // first point 
+      .l({x:90, y:10})              // second point
+      .l({x:50, y:90})              // third point
+  .z()                              // close path
 .drw({ls:"green",lw:3,fs:"orange"}) // stroke and fill
 .exe(ctx);                          // finally render graphics addressing 'ctx'.
 ```
