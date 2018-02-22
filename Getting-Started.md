@@ -75,7 +75,7 @@ by g2 children from their parents.
 Once built, a graphics command queue can be used to address multiple renderers.
 Renderer instances can also be placed on top of each other. 
 So _g2_ supports a cheap layering technique. Please note the ability to use SVG path strings.
-Read more at [View](./wiki/view)
+Read more at [View](./view)
 ```html
 <canvas id="c1" width="200" height="100"></canvas>
 <canvas id="c2" width="200" height="100"></canvas>
