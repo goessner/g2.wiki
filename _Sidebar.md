@@ -5,5 +5,6 @@
   * [State and Style](../wiki/state-and-style)
   * [Reuse](../wiki/reuse)
   * [View](../wiki/view)
+  * [Insert](../wiki/insert)
   * [Animation](../wiki/animation)
   * [Interactivity](../wiki/interactivity)
