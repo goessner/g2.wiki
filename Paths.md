@@ -43,4 +43,4 @@ g2().drw({d:star,lw:4,ls:"red",fs:"orange"})
     .exe(ctx);
 ```
 
-![star](/img/star.png)
+![star](img/star.png)
