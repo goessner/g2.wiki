@@ -10,6 +10,7 @@ Method | Comment
 ### View transformation
 
 Via `ins()`modifying the current view state becomes much more elegant.
+Take a look at the example in [View](./view) for a direct comparison.
 
 ```javascript
 worldview = {x:0,y:0,scl:1},
