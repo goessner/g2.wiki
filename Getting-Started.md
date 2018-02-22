@@ -38,7 +38,7 @@ Note the simplicity of arc declarations.
                 .a({dw:pi/3,x:190,y:80})    // ... arcs
                 .a({dw:-2*pi/3,x:10,y:80})  // big arc back to leftmost point.
             .z()                            // close gap
-            .drw(style) // style covering.
+            .drw(style)                     // style covering.
             .exe(ctx);                      // draw to canvas
 </script>
 ```
