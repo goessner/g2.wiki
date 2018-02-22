@@ -1,4 +1,5 @@
-_g2_ is capable of embedding commands into the command queue via the `ins()` method.
+_g2_ is capable of embedding javascript functions into the command queue via the `ins()` method.
+`ins` takes functions as arguments and runs them while it's defined.
 Implementing _javascript_ in _g2_ through `ins()` is just as convenient as simple.
 
 Method | Comment
@@ -10,6 +11,7 @@ Method | Comment
 ### View transformation
 
 Via `ins()`modifying the current view state becomes much more elegant.
+Take a look at the example in [View](./view) for a direct comparison.
 
 ```javascript
 worldview = {x:0,y:0,scl:1},
