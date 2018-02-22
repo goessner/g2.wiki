@@ -8,7 +8,7 @@ Most of the time it should do nothing.
 
 ### View Manipulation
 
-For letting the user modify _g2_'s view HTML's pointer events are used as well as those _g2_ `pan` and `zoom` methods 
+For letting the user modify _g2_'s view HTML's pointer events are used as well as the `view` method 
 already presented in [View](./View).
 
 ```javascript
@@ -16,17 +16,17 @@ already presented in [View](./View).
 function onmove(e) {
     if (e.buttons !== undefined ? e.buttons : (e.which || e.button)) {
         const dx = e.movementX || e.mozMovementX || e.webkitMovementX || 0,
-                dy = e.movementY || e.mozMovementY || e.webkitMovementY || 0;
-                g.pan({dx,dy});                             // g2.pan uses device coordinates
+              dy = e.movementY || e.mozMovementY || e.webkitMovementY || 0;
+              vw.x+=dx,vw.y+=dy;                        // g2.view uses device coordinates
     dirty = true;
     }
 }
 // Zoom the view when user uses the mouse wheel.
 function onwheel(e) { 
-    const delta = Math.max(-1,Math.min(1,e.deltaY||e.wheelDelta)),
-            x = e.clientX - Math.floor(viewport.left),
-            y = e.clientY - Math.floor(viewport.top);
-    g.zoom({scl:delta>0?9/10:10/9,x:x,y:y});              // g2.zoom again uses device coordinates
+    const delta = Math.max(-1,Math.min(1,e.deltaY||e.wheelDelta));
+            vw.scl *= delta > 0?9/10:10/9;              // g2.view again uses device coordinates
+            vw.x = e.clientX - Math.floor(viewport.left),
+            vw.y = e.clientY - Math.floor(viewport.top),
     dirty = true;
 }
 // Render the view on user action ..
@@ -34,15 +34,17 @@ function render() {
     dirty = dirty && !g.exe(ctx);
     requestAnimationFrame(render); 
 }                                           
-let dirty = true;                                         // render only on user action ...
+let dirty = true;                                       // render only on user action ...
 const ctx = document.getElementById("c").getContext("2d"),
-        viewport = ctx.canvas.getBoundingClientRect(),      // viewport size ..
-        map = "M 163 1 C 162.6 1.6 162.3 ...",              // map as SVG path data string ..
-g = g2().clr().grid()
+        viewport = ctx.canvas.getBoundingClientRect(),  // viewport size ..
+        vw = {x:0,y:0,scl:1},
+        map = "M 163 1 C 162.6 1.6 162.3 ...",          // map as SVG path data string ..
+g = g2().view(vw)                                       // use vw to change view on the run
+        .clr().grid()
         .drw({d:map, ls:"#666", fs:"orange", lw:2, lc:"round", lj:"round"});
 
-ctx.canvas.addEventListener("mousemove", onmove, false);  // listen to pan event ..
-ctx.canvas.addEventListener("wheel", onwheel, false);     // listen to zoom event ..
+ctx.canvas.addEventListener("mousemove", onmove, false);// listen to move event ..
+ctx.canvas.addEventListener("wheel", onwheel, false);   // listen to wheel event ..
 render();
 ```
 ![map](img/map.gif)
@@ -185,7 +187,7 @@ Here is a clearly written in depth article about [HTML canvas layering](http://w
             if (selIdx != -1) {
                 fg.rec({x:rects[selIdx].x,y:rects[selIdx].y,b:sz,h:sz,
                         lw:3,sh:[0,0,10,"black"]})
-                   .rec({x:rects[selIdx].x,y:rects[selIdx].y,b:sz,h:sz,
+                  .rec({x:rects[selIdx].x,y:rects[selIdx].y,b:sz,h:sz,
                         lw:3,ls:"darkslategray",fs:"orange"});
             }
             fg.exe(ctxfg);

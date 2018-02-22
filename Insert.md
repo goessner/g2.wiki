@@ -3,7 +3,7 @@ Implementing _javascript_ in _g2_ through `ins()` is just as convenient as simpl
 
 Method | Comment
 -------- |-------
-`ins(fn)` | Embed javscript functions into the _g2_ queue.
+`ins(fn)` | Embed javscript functions into _g2_ queue.
 
 `ins()` has no limits in it's usage. You can modify your code relevant for the next rendering process via the `exe()` command.
 
@@ -67,7 +67,7 @@ Note that in the following snippet there is no definition of a canvas before g2(
     }
 
     g2().view({cartesian: true})
-        .ins(createCanvas())    // g2 can create it's own canvas!
+        .ins(createCanvas())    // g2 can create it's own canvas to render to!
         .use({grp:car,x:100,y:25,ls:"#900",fs:"#f4a460",lw:4})
         .exe(cs[0].ctx)         // draw to that canvas
         .ins(document.body.appendChild(document.createElement("br")))
