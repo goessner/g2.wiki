@@ -46,7 +46,7 @@ Note the simplicity of arc declarations.
 
 #### Grouping and Reuse
 It is easy to reuse predefined geometry by defining multiple g2 objects. Styles can be inherited 
-by g2 children from their parents.
+by g2 children from their parents. Read more at [Reuse](./reuse)
 ```html
 <canvas id="c" width="400" height="120"></canvas>
 <script src="g2.js"></script>
