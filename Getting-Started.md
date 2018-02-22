@@ -63,7 +63,7 @@ by g2 children from their parents. Read more at [Reuse](./reuse)
                     .drw()
                     .use({grp:wheel,x:-40,y:20,fs:"snow",lw:3})
                     .use({grp:wheel,x: 40,y:20,fs:"#9c9",lw:3});
-    g2().cartesian()
+    g2().view({cartesian:true})
         .use({grp:car,x:100,y:25,ls:"#900",fs:"#f4a460",lw:4})
         .use({grp:car,x:300,y:25,scl:0.75,ls:"green",fs:"orange",lw:4})
         .exe(ctx);
