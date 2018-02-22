@@ -109,7 +109,20 @@ Property | Type | Default | Comment
 ```
 ![yinyang example](img/yinyang.png)
 
-_g2_ supports 45° hatch style for fill `fs` and stroke `ls`.
-It's syntax is `hatch(color, background-color, linewidth, hotizontal distance)` with 
-a default value of `hatch(black,white,1,10)`.
-Hatching direction depends on cartesian flag.
+### Fonts
+
+Fonts are manipulated throught the `font` property.
+_g2_ utilizes css styling methods.
+
+Read more about font styling
+[here](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font) 
+and
+[here](https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-font):
+```
+For example, after the following statement:
+
+    context.font = 'italic 400 12px/2 Unknown Font, sans-serif';
+
+...the expression context.font would evaluate to the string "italic 12px "Unknown Font", sans-serif". The "400" font-weight doesn't appear because that is the default value. The line-height doesn't appear because it is forced to "normal", the default value.
+```
+The `font` property accepts strings in the presented format.

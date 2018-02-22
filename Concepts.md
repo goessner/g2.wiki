@@ -179,7 +179,9 @@ _g2_ basically supports
 * conditional method chaining
   * `when`
 * viewport manipulation methods.
-  * `cartesian,pan,zoom,view`
+  * `view, cartesian`
+* embedding javascript functions
+  * `ins`
 * HTML canvas 2D interface.
 
 At current _g2_ is considered feature complete.
