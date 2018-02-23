@@ -94,3 +94,28 @@ Read more at [View](./view)
 
 ```
 ![star1](img/star-1.png)![star2](img/star-2.png)
+
+### Arrow notation
+
+`g2` commands don't have to be declared with static parameters.
+They can be changed at 'run time' and display the changed in the next rendering via `exe()`.
+
+```html
+<canvas id="c"></canvas>
+<script src="./g2.js"></script>
+<script>
+  const ctx = document.getElementById("c").getContext("2d");
+  let radius = 10, color = "rgb(0,255,0)", x = 10,
+  g = g2().cir({x:()=>x, y:75,r:()=>radius,fs:()=>color});
+  g.exe(ctx);
+  while(x<=250) {
+    x+=radius;
+    radius+=1;
+    color="rgb("+x+","+(255-x)+",0)";
+    g.exe(ctx);
+  }
+</script>
+```
+![chain](img/chain.png)
+
+_Note, that the command queue is not altered after its initial definition._
