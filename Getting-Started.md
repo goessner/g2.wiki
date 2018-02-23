@@ -98,7 +98,7 @@ Read more at [View](./view)
 ### Arrow notation
 
 `g2` commands don't have to be declared with static parameters.
-They can be changed at 'run time' and display the changed in the next rendering via `exe()`.
+They can be changed at 'run time' and display changes in the next rendering via `exe()`.
 
 ```html
 <canvas id="c"></canvas>
