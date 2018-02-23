@@ -1,4 +1,9 @@
 _g2_ is capable of embedding code into the command queue via the `ins()` method.
+
+Method | Comment
+-------- |-------
+`ins(fn)` | Embed functions into _g2_ queue.
+
 There are two use cases of `ins`:
 * call a function
 * use an object's _g2_ method
@@ -11,10 +16,6 @@ This effect substitutes the old `cpy`, which is now deprecated and removed.
 3. `g.ins(obj)`... if the`obj` argument has a method called _g2_, it will be invoked at 'run time'. It will have no effect at 'define time'. This is how custom objects can be used in the command queue.
 
 _Note: Avoid invoking arbitrary javascript snippets in `ins` argument list, as the results may have side effects._
-
-Method | Comment
--------- |-------
-`ins(fn)` | Embed functions into _g2_ queue.
 
 `ins()` has no limits in it's usage. You can modify your code relevant for the next rendering process via the `exe()` command.
 
