@@ -118,4 +118,4 @@ They can be changed at 'run time' and display changes in the next rendering via 
 ```
 ![chain](img/chain.png)
 
-_Note, that the command queue is not altered after its initial definition._
+_Note that the command queue is not altered after its initial definition._
