@@ -55,6 +55,6 @@ g2().view({x:0,y:-50,scl:1.5})
 
 Remark that `view` could be omitted here and the same picture could be generated just with `use`. This is for demonstation purpose only.
 
-Please note, that _g2_ does not support all _affine_ view transformations. It allows _similarity 
+Please note that _g2_ does not support all _affine_ view transformations. It allows _similarity 
 transformations_ as _translation_, uniform _scaling_ as well as _reflection_ with respect to x-axis.
 It does not support _nonuniform scaling_, _rotation_ or _shearing_ of its _View_.
