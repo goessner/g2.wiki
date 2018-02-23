@@ -1,12 +1,38 @@
-_g2_ is capable of embedding javascript functions into the command queue via the `ins()` method.
-`ins` takes functions as arguments and runs them while it's defined.
-Implementing _javascript_ in _g2_ through `ins()` is just as convenient as simple.
+_g2_ is capable of embedding code into the command queue via the `ins()` method.
+There are two use cases of `ins`:
+* call a function
+* use an object's _g2_ method
+
+1. `g.ins(()=>{})`... the function as argument is invoked immediately at 'define time'.
+    It has no effect at 'run time'.
+2.  `g.ins((g)=>{})`... the function as argument is invoked using the current _g2_ instance as parameter immediately at 'define time', it has no effect at 'run time'.
+The _g2_ commands are _inplace appended to the current _g2_ instance.
+This effect substitutes the old `cpy`, which is now deprecated and removed.
+3. `g.ins(obj)`... if the`obj` argument has a method called _g2_, it will be invoked at 'run time'. It will have no effect at 'define time'. This is how custom objects can be used in the command queue.
+
+_Note: Avoid invoking arbitrary javascript snippets in `ins` argument list, as the results may have side effects._
 
 Method | Comment
 -------- |-------
-`ins(fn)` | Embed javscript functions into _g2_ queue.
+`ins(fn)` | Embed functions into _g2_ queue.
 
 `ins()` has no limits in it's usage. You can modify your code relevant for the next rendering process via the `exe()` command.
+
+### Manipulate objects
+
+```javascript
+const ctx = document.getElementById("c").getContext("2d"),
+      node = { fill:'lime', g2() { return g2().cir({x:160,y:50,r:15,fs:this.fill,lw:4,sh:[8,8,8,"gray"]})} };
+let   color = 'red';
+   
+g2().cir({x:40,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})
+  .ins(()=>{color='green'})
+  .cir({x:80,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})
+  .ins((g)=>g.cir({x:120,y:50,r:15,fs:'orange',lw:4,sh:[8,8,8,"gray"]}))
+  .ins(node)
+  .exe(ctx)
+```
+![circles](img/circles.png)
 
 ### View transformation
 
@@ -33,53 +59,11 @@ tree = g2().view(treeview)
 g2().use({grp:world,x:0,y:0})
     .use({grp:tree,x:100,y:150})
     .exe(ctx1)
-    .ins(treeview.scl = 1.5, treeview.x = 50, treeview.y = 25)
+    .ins(()=>{treeview.scl = 1.5, treeview.x = 50, treeview.y = 25})
     .exe(ctx2)
-    .ins(worldview.scl = 1.5, worldview.y = -50)
+    .ins(()=>{worldview.scl = 1.5, worldview.y = -50})
     .exe(ctx3)
 ```
 
 ![view-1](img/view-1.png) ![view-2](img/view-2.png) ![view-3](img/view-3.png)
 
-### Embedding code as a hole
-
-With `ins()` there is virtually no limit to embed javascript into _g2_ queue's
-Note that in the following snippet there is no definition of a canvas before g2() get's issued.
-
-```html
-<script>
-    const pi = Math.PI, 
-        wheel = g2().cir({x:0,y:0,r:15})
-                        .cir({x:0,y:0,r:3,fs:"@ls"}),
-        car   = g2().p()
-                        .m({x:-75,y:20})
-                        .a({dw:-5*pi/6,x:35,y:50})
-                        .a({dw:-pi/2,x:75,y:20})
-                        .z()
-                    .drw()
-                    .use({grp:wheel,x:-40,y:20,fs:"snow",lw:3})
-                    .use({grp:wheel,x: 40,y:20,fs:"#9c9",lw:3}),
-        cs = [];
-    function createCanvas() {
-        cs.push({}), cur = cs.length-1
-        cs[cur].c = document.createElement("canvas");
-        cs[cur].ctx = cs[cur].c.getContext("2d");
-        cs[cur].c.style.border = "solid";
-        document.body.appendChild(cs[cur].c);
-    }
-
-    g2().view({cartesian: true})
-        .ins(createCanvas())    // g2 can create it's own canvas to render to!
-        .use({grp:car,x:100,y:25,ls:"#900",fs:"#f4a460",lw:4})
-        .exe(cs[0].ctx)         // draw to that canvas
-        .ins(document.body.appendChild(document.createElement("br")))
-        .ins(createCanvas())    // create a new canvas after embedded linebreak
-        .ins(cs[1].c.width = 400)
-        .use({grp:car,x:300,y:25,scl:0.75,ls:"green",fs:"orange",lw:4})
-        .exe(cs[1].ctx)
-</script>
-```
-
-![insert-1](img/insert-1.png)
-
-![insert-2](img/insert-2.png)
