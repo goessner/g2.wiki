@@ -28,16 +28,16 @@ world = g2().view(worldview)
             .rec({x:0,y:0,b:200,y:150,fs:"limegreen"}),
 
 tree = g2().view(treeview)
-            .rec({x:-5,y:0,b:10,h:40,fs:"brown"})
-            .beg({fs:"forestgreen"})
-                .cir({x:15,y:-20,r:10})
-                ...
-                .cir({x:0,y:-20,r:20,ls:"transparent"})
-            .end();
+           .rec({x:-5,y:0,b:10,h:40,fs:"brown"})
+           .beg({fs:"forestgreen"})
+               .cir({x:15,y:-20,r:10})
+               ...
+               .cir({x:0,y:-20,r:20,ls:"transparent"})
+           .end();
 
 g2().use({grp:world,x:0,y:0})
-        .use({grp:tree,x:100,y:150})
-        .exe(ctx1)
+    .use({grp:tree,x:100,y:150})
+    .exe(ctx1)
 
 g2().use({grp:world,x:0,y:0})
     .view({x:0,y:-50,scl:1.5})
