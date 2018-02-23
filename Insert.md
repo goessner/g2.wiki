@@ -36,7 +36,7 @@ g2().cir({x:40,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})
 
 ### View transformation
 
-Via `ins()`modifying the current view state becomes much more elegant.
+Via `ins()` modifying the current view state becomes much more elegant.
 Take a look at the example in [View](./view) for a direct comparison.
 
 ```javascript
