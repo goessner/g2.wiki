@@ -1,8 +1,14 @@
-There is a powerful command `use` that allows the reuse of other g2's command queues.
+`g2` is capable of reusing pre-existing g2-objects via `use()` and `ins()`.
+
+* `use` command for _multiple reuse_ with idividual transform and styling
+* `ins` method/command for _single (re)use_ of command groups
+
+
 
 Command | Comment
 -------- |-------
 `use({grp})` | Reference `grp`'s commands while applying transformation and style property values which are additionaly provided to it.
+`ins(fn)` | Invoke functions at 'define time' or objects at 'run time'. For more information how to use `ins` read [here](./insert)
 
 #### `use`
 `use` references the command queue of another _g2_ object. So any modifications of the commands of 
@@ -104,18 +110,18 @@ Use is exceptionally useful if the same element is used over and over again
                         .cir({x:0,y:-20,r:20,ls:"transparent"})
                      .end();
 
-    g2().use({grp:world,x:0,y:0})
-        .use({grp:tree,x:100,y:150})    
-        .exe(ctx1)                  // draw one tree
-        .use({grp:tree,x:170,y:140})
-        .use({grp:tree,x:10,y:150})
+ g2().use({grp:world,x:0,y:0})
+        .use({grp:tree,x:100,y:150})
+        .exe(ctx1)                  //draw one tree
+        .use({grp:tree,x:170,y:140,scl:0.8})   
+        .use({grp:tree,x:10,y:150,scl:0.9})
         .use({grp:tree,x:150,y:150})             
-        .use({grp:tree,x:60,y:160})
-        .use({grp:tree,x:30,y:175})
-        .use({grp:tree,x:130,y:175})
-        .use({grp:tree,x:80,y:190})
-        .use({grp:tree,x:50,y:200})
-        .use({grp:tree,x:190,y:170})        
+        .use({grp:tree,x:60,y:160,scl:1.1})
+        .use({grp:tree,x:30,y:175,scl:1.2})
+        .use({grp:tree,x:130,y:185,scl:1.3})
+        .use({grp:tree,x:80,y:190,scl:1.25})
+        .use({grp:tree,x:190,y:200,scl:1.4})        
+        .use({grp:tree,x:50,y:220,scl:1.3})
         .exe(ctx2)                  // draw mighty forest
 </script>
 ```
