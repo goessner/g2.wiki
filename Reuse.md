@@ -91,6 +91,16 @@ main _g2_ object to the service function.
 </script>
 ```
 
+### Example 2 with `ins`
+```html
+...
+     g.grid()
+      .ins(rollingWheel(g))
+      .exe(ctx);
+</script>
+```
+
+### Example 3
 Use is exceptionally useful if the same element is used over and over again
 ```javascript
 <canvas id="c1" width=200, height=200 style="border:1px solid black"></canvas>
@@ -127,5 +137,8 @@ Use is exceptionally useful if the same element is used over and over again
 ```
 ![tree](img/tree.png) ![forest](img/forest.png)
 
-The `use` command allows easy integration of external functions into _g2_'s method chain. 
+Since the main _g2_ object is returned, the `use` command recognizes that it has nothing 
+to do - especially no copying, which is very efficient.
+
+So the `use` command allows easy integration of external functions into _g2_'s method chain. 
 
