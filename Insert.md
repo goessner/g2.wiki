@@ -108,4 +108,4 @@ g2().use({grp:world,x:0,y:0})
   render();
 </script>
 ```
-![insert_anim](/img/insert_anim.gif)
+![insert_anim](img/insert_anim.gif)
