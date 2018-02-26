@@ -65,6 +65,47 @@ g2().use({grp:world,x:0,y:0})
     .ins(()=>{worldview.scl = 1.5, worldview.y = -50})
     .exe(ctx3)
 ```
-
 ![view-1](img/view-1.png) ![view-2](img/view-2.png) ![view-3](img/view-3.png)
+
+### Conditional Rendering
+
+`ins` is capable of invoking javascript. This characteristic can be easily used to manipulate the command queue to fit certain conditions.
+
+```html
+<canvas id="c" width="550" height="100" position="absolute"></canvas>
+<script src='g2.js'></script>
+<script>
+    const ctx=document.getElementById("c").getContext("2d"),
+          g=g2();
+    let r=40,pi=Math.PI,dphi=1/20*pi,dalpha=1/100,style={fs:"transparent",lw:8},
+        phi=0, alpha=0.3;
+        wheel = g2().cir({x:0,y:0,r:r,...style})
+                    .lin({x1:-0.8*r,y1:0,x2:0.8*r,y2:0,...style})
+                    .cir({x:0,y:0,r:4,fs:"snow",lw:2});
+
+    function rollingWheel(g) {
+        let r=40,dphi=11/20*Math.PI,style={fs:"transparent",lw:8},
+            wheel = g2().cir({x:0,y:0,r:r,...style})
+                        .lin({x1:-0.8*r,y1:0,x2:0.8*r,y2:0,...style})
+                        .cir({x:0,y:0,r:4,fs:"snow",lw:2});
+        for (let alpha=0.3,phi2=0; alpha<=1&&phi>phi2;alpha+=0.1,phi2+=dphi)
+           g.use({grp:wheel,x:r*phi2,y:54,w:phi2,ls:'rgba(0,0,0,'+alpha*alpha*alpha+')'});
+        return g;
+     }
+
+    function render() {
+      alpha+=dalpha;
+      phi+=dphi;
+      g.del()
+       .clr()
+       .grid()
+       .use({grp:wheel,x:r*phi,y:54,w:phi,ls:'rgba(0,0,0,'+alpha*alpha*alpha+')'})
+       .ins(()=>{if(r*phi>154*pi||r*phi<=0){dphi=-dphi,dalpha=-dalpha}})
+       .ins(rollingWheel(g))
+       .exe(ctx);
+      requestAnimationFrame(render)
+  }
+  render();
+</script>
+```
 
