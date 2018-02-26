@@ -127,8 +127,5 @@ Use is exceptionally useful if the same element is used over and over again
 ```
 ![tree](img/tree.png) ![forest](img/forest.png)
 
-Since the main _g2_ object is returned, the `use` command recognizes that it has nothing 
-to do - especially no copying, which is very efficient.
-
-So the `use` command allows easy integration of external functions into _g2_'s method chain. 
+The `use` command allows easy integration of external functions into _g2_'s method chain. 
 
