@@ -36,7 +36,7 @@ g2().use({grp:smiley,x:50,y:50,scl:4,lw:0.75,fs:"yellow"})
 
 Building custom symbol libraries on top of _g2_ is as easy as reusing those library elements 
 via `use` command. There is also a `g2.symbol` namespace. Symbols added to it can be handed over 
-to `use` command by their name as in `use("smiley")`. 
+to `use` command by their name as in `use({grp:"smiley"})`. 
 
 So if you want to reuse geometry more than once, consider using `use`!   
 
