@@ -1,7 +1,7 @@
 Let's start with a quick tour of g2's features and look at it by examples.
 
 #### Hello Circle
-Two consecutive commands `cir-txt` are building the command queue. Then these commands are executed 
+Two consecutive commands `cir-txt` are building the command queue. Then these commands are executed
 addressing a particular canvas context.
 ```html
 <canvas id="c" width="100" height="100"></canvas>
@@ -16,7 +16,7 @@ addressing a particular canvas context.
 ![Hello circle](img/hellocircle.png)
 
 #### Path
-Path definitions are similar to canvas notation while using short SVG syntax. 
+Path definitions are similar to canvas notation while using short SVG syntax.
 Note the simplicity of arc declarations.
 ```html
 <canvas id="c" width="200" height="200"></canvas>
@@ -45,14 +45,14 @@ Note the simplicity of arc declarations.
 ![umbrella](img/umbrella.png)
 
 #### Grouping and Reuse
-It is easy to reuse predefined geometry by defining multiple g2 objects. Styles can be inherited 
+It is easy to reuse predefined geometry by defining multiple g2 objects. Styles can be inherited
 by g2 children from their parents. Read more at [Reuse](./reuse)
 ```html
 <canvas id="c" width="400" height="120"></canvas>
 <script src="g2.js"></script>
 <script>
     const ctx = document.getElementById("c").getContext("2d"),
-        pi = Math.PI, 
+        pi = Math.PI,
         wheel = g2().cir({x:0,y:0,r:15})
                     .cir({x:0,y:0,r:3,fs:"@ls"}),
         car   = g2().p()
@@ -73,7 +73,7 @@ by g2 children from their parents. Read more at [Reuse](./reuse)
 
 #### View Transformation
 Once built, a graphics command queue can be used to address multiple renderers.
-Renderer instances can also be placed on top of each other. 
+Renderer instances can also be placed on top of each other.
 So _g2_ supports a cheap layering technique. Please note the ability to use SVG path strings.
 Read more at [View](./view)
 ```html

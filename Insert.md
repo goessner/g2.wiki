@@ -25,7 +25,7 @@ _Note: Avoid invoking arbitrary javascript snippets in `ins` argument list, as t
 const ctx = document.getElementById("c").getContext("2d"),
       node = { fill:'lime', g2() { return g2().cir({x:160,y:50,r:15,fs:this.fill,lw:4,sh:[8,8,8,"gray"]})} };
 let   color = 'red';
-   
+
 g2().cir({x:40,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})
   .ins(()=>{color='green'})
   .cir({x:80,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})

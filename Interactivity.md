@@ -1,5 +1,5 @@
 _g2_ has no interactive capabilities built in. But if it runs in browser environment the browser's interactive features can be used.
-There are a lot of frameworks and libraries making web developer's life more easier regarding UI. For the sake of 
+There are a lot of frameworks and libraries making web developer's life more easier regarding UI. For the sake of
 simplicity we confine ourselfs to pure HTML with the following examples.
 
 Please see below how `window.requestAnimationFrame` can be used with interactivity for easy and efficient rendering.
@@ -8,7 +8,7 @@ Most of the time it should do nothing.
 
 ### View Manipulation
 
-For letting the user modify _g2_'s view HTML's pointer events are used as well as the `view` method 
+For letting the user modify _g2_'s view HTML's pointer events are used as well as the `view` method
 already presented in [View](./View).
 
 ```javascript
@@ -22,7 +22,7 @@ function onmove(e) {
     }
 }
 // Zoom the view when user uses the mouse wheel.
-function onwheel(e) { 
+function onwheel(e) {
     const delta = Math.max(-1,Math.min(1,e.deltaY||e.wheelDelta));
             vw.scl *= delta > 0?9/10:10/9;              // g2.view again uses device coordinates
             vw.x = e.clientX - Math.floor(viewport.left),
@@ -32,8 +32,8 @@ function onwheel(e) {
 // Render the view on user action ..
 function render() {
     dirty = dirty && !g.exe(ctx);
-    requestAnimationFrame(render); 
-}                                           
+    requestAnimationFrame(render);
+}
 let dirty = true;                                       // render only on user action ...
 const ctx = document.getElementById("c").getContext("2d"),
         viewport = ctx.canvas.getBoundingClientRect(),  // viewport size ..
@@ -49,13 +49,13 @@ render();
 ```
 ![map](img/map.gif)
 
-(animated gif)  
+(animated gif)
 see [example](https://goessner.github.io/g2/examples/map.html)
 
 
 
-Updating the command queue can occur directly in event handlers and drawing via `exe` is preferrably 
-done in the `render` function. 
+Updating the command queue can occur directly in event handlers and drawing via `exe` is preferrably
+done in the `render` function.
 
 There is also another zoom example using an [extra zoom window](https://goessner.github.io/g2/examples/screw.html)
 
@@ -67,7 +67,7 @@ HTML input elements can be used to modify graphics related data.
 ```html
 <canvas id="c" width="300" height="200"></canvas>
 <br>
-<input id="range" type="range" style="min-width:275px;vertical-align:middle;margin:0;padding:0" 
+<input id="range" type="range" style="min-width:275px;vertical-align:middle;margin:0;padding:0"
        min="0" max="360" value="0" step="1" />
 <output id="output" for="range" style="text-align:right;">0</output>
 <script src='g2.js'></script>
@@ -101,14 +101,14 @@ HTML input elements can be used to modify graphics related data.
             world.exe(ctx);
             dirty = false;
         }
-        requestAnimationFrame(render); 
+        requestAnimationFrame(render);
     }
     let dirty = true,
         phi = 0, xA, yA, xB, yB;
     const ctx = document.getElementById("c").getContext("2d"),
           range = document.getElementById("range"),
           output = document.getElementById("output"),
-          el = {fs:"papayawhip",lw:2},          
+          el = {fs:"papayawhip",lw:2},
           xA0 = 150, yA0 = 150, a = 60, b = 80, e = 0;
           mec = g2(),                           // dynamic mechanism.
           world = g2().clr().cartesian().grid() // static world.
@@ -119,8 +119,8 @@ HTML input elements can be used to modify graphics related data.
     render();
 </script>
 ```
-![map](img/cross.gif)  
-(animated gif)  
+![map](img/cross.gif)
+(animated gif)
 see [example](https://goessner.github.io/g2/examples/cross.html)
 
 This example again uses an advantageous separation of static and dynamic geometry (s. [Animation](./Animation)).
@@ -128,10 +128,10 @@ This example again uses an advantageous separation of static and dynamic geometr
 
 ### Using Layers
 
-In the case of having much rendering work to do with each user input one might consider to distribute graphics to a static 
+In the case of having much rendering work to do with each user input one might consider to distribute graphics to a static
 background layer and an interactive foreground layer using two or more stacked canvases. So when interaction occurs
 only the interactive layer must be updated and thus the overall rendering effort may be reduced significantly.
- 
+
 Here is a clearly written in depth article about [HTML canvas layering](http://www.ibm.com/developerworks/library/wa-canvashtml5layering/).
 
 
@@ -146,7 +146,7 @@ Here is a clearly written in depth article about [HTML canvas layering](http://w
     function onbuttondown(e) {                                      // select square at pointer location.
         const x = e.clientX - Math.floor(viewport.left),
               y = e.clientY - Math.floor(viewport.top);
-  
+
         for (let i=rects.length-1; i>=0; i--) {                     // test all squares.
             if (x - rects[i].x >= 0 && x - rects[i].x <= sz &&      // hit occured?
                 y - rects[i].y >= 0 && y - rects[i].y <= sz) {
@@ -158,7 +158,7 @@ Here is a clearly written in depth article about [HTML canvas layering](http://w
         }
     }
     function onbuttonup(e) {                                        // deselect square
-        if (selIdx != -1) {                                         // is one selected 
+        if (selIdx != -1) {                                         // is one selected
             bgDirty = fgDirty = true;                               // mark layers by dirty flags.
             ctxfg.canvas.removeEventListener('mousemove',onmove,false);     // finish dragging.
             selIdx = -1;                                                    // nothing selected.
@@ -193,9 +193,9 @@ Here is a clearly written in depth article about [HTML canvas layering](http://w
             fg.exe(ctxfg);
             fgDirty = false;
         }
-        requestAnimationFrame(render); 
+        requestAnimationFrame(render);
     }
-  
+
     let bgDirty = true, fgDirty = true,
         selIdx = -1;
     const ctxbg = document.getElementById("bg").getContext("2d"),
@@ -204,18 +204,18 @@ Here is a clearly written in depth article about [HTML canvas layering](http://w
           bg = g2(),                                                // Background layer command queue.
           fg = g2(),                                                // Foreground layer command queue for dragging.
           rects = [], sz = 50;
-  
+
     for (let i = 0; i < 300; i++) {
-        rects[i] = { x: Math.random()*(viewport.width-sz), 
+        rects[i] = { x: Math.random()*(viewport.width-sz),
                      y: Math.random()*(viewport.height-sz) };
     }
-  
+
     ctxfg.canvas.addEventListener('mousedown', onbuttondown, false);
     ctxfg.canvas.addEventListener('mouseup',   onbuttonup, false);
-  
+
     render();                                                       // initial call to render loop.
 </script>
 ```
-![layer](img/layer.gif)  
-(animated gif)  
+![layer](img/layer.gif)
+(animated gif)
 see [layer example](https://goessner.github.io/g2/examples/layer.html)

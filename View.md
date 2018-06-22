@@ -1,14 +1,14 @@
 _g2_ has no limits. Think of a 2D coordinate system with infinite range in _x_- and _y_-direction.
 This is our _user coordinate system_ with coordinate values we have in mind.
-Then we finally need to coincide this user coordinate system with some renderers coordinate 
+Then we finally need to coincide this user coordinate system with some renderers coordinate
 system - the _device coordinate system_.
-That device viewport is usually rectangular and limited of course. Its coordinate origin lies in the viewports 
+That device viewport is usually rectangular and limited of course. Its coordinate origin lies in the viewports
 upper left corner, is lefthanded with x-axis to the right and y-axis down and its
 positive rotation is clockwise, as usual in computer graphics.
 
 ![origin](img/origin.png)
 
-So we want to displace the origin of our user coordinate system - named _View_ - relative 
+So we want to displace the origin of our user coordinate system - named _View_ - relative
 to the renders rigid one. We also want to scale the user units, wich initially also coincide with the device units - think of pixels here.
 
 The `view` method manipulates the current view state relevant for the next rendering process via the `exe()` command.
@@ -54,6 +54,6 @@ g2().view({x:0,y:-50,scl:1.5})
 
 Remark that `view` could be omitted here and the same picture could be generated just with `use`. This is for demonstation purpose only.
 
-Please note that _g2_ does not support all _affine_ view transformations. It allows _similarity 
+Please note that _g2_ does not support all _affine_ view transformations. It allows _similarity
 transformations_ as _translation_, uniform _scaling_ as well as _reflection_ with respect to x-axis.
 It does not support _nonuniform scaling_, _rotation_ or _shearing_ of its _View_.

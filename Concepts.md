@@ -1,18 +1,18 @@
 ### Introduction ###
 
-_g2_ is a 2D graphics library based on the [command pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#commandpatternjavascript) 
+_g2_ is a 2D graphics library based on the [command pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#commandpatternjavascript)
 principle. It supports the building of a [command queue](https://en.wikipedia.org/wiki/Command_queue)
 of graphics instructions for later addressing one or multiple concrete rendering contexts with
 an extra benefit of executing the commands in a compact time frame.
 
-_g2_ is intentionally doing exactly one thing - 2D graphics. It has no high level graphical objects, 
-no user event handling and no animation or interaction capabilities inherently built in. 
+_g2_ is intentionally doing exactly one thing - 2D graphics. It has no high level graphical objects,
+no user event handling and no animation or interaction capabilities inherently built in.
 _g2_ is tiny and completely transparent.
 
-It is aimed at users as scientists and engineers who want an easy way to 
+It is aimed at users as scientists and engineers who want an easy way to
 occasionally create some prototypal - static or interactive dynamic - 2D web based graphics.
-They want a small and high performant library with a simple and intuitive API fully documented 
-on a single page cheat sheet. In fact _g2_ is currently used for over a year in 
+They want a small and high performant library with a simple and intuitive API fully documented
+on a single page cheat sheet. In fact _g2_ is currently used for over a year in
 engineering education.
 
 
@@ -24,7 +24,7 @@ Let's look at a simple example drawing a triangle first.
 const g = g2();                      // create g2 command queue object.
 
 g.p()                               // begin path
-      .m({x:10, y:10})              // first point 
+      .m({x:10, y:10})              // first point
       .l({x:90, y:10})              // second point
       .l({x:50, y:90})              // third point
   .z()                              // close path
@@ -33,17 +33,17 @@ g.p()                               // begin path
 ```
 ![star1](img/triangle.png)
 
-There are only two objects `g2` and `ctx` involved. Both are nearly completely independent 
+There are only two objects `g2` and `ctx` involved. Both are nearly completely independent
 from each other. Only the last code line `exe` establishes a loose connection between them.
 
 With every invokation of a `g2` command method a function pointer
-is stored in _g2_'s command queue. Finally with the help of the `g2.exe` method the 
-function pointers are resolved accordingly and handed 
+is stored in _g2_'s command queue. Finally with the help of the `g2.exe` method the
+function pointers are resolved accordingly and handed
 over to a graphics context instance for rendering.
 
 ![g2 command queue](img/g2-concept.png)
 
-The command queue is implemented as a simple array holding objects containing a 
+The command queue is implemented as a simple array holding objects containing a
 function pointer and an optional arguments array. So the command queue of the example
 above, which is build at _compile time_ - i.e. compiling the queue - looks like this:
 
@@ -55,7 +55,7 @@ above, which is build at _compile time_ - i.e. compiling the queue - looks like 
   {c:g2.prototype.z},
   {c:g2.prototype.drw} ]
 ```
-At _rendering time_ the final `exe` command resolves with the knowledge of a concrete renderer 
+At _rendering time_ the final `exe` command resolves with the knowledge of a concrete renderer
 instance type the function pointers to (here HTML canvas context "2d"):
 
 ```javascript
@@ -67,9 +67,9 @@ instance type the function pointers to (here HTML canvas context "2d"):
   {c:g2.prototype.drw.c2d} ]
 ```
 Applying this array of function pointers to a specific canvas context results in only very
-little additional runtime cost 
+little additional runtime cost
 * performing the loop
-* resolving the function pointers 
+* resolving the function pointers
 * possibly invoking wrapper functions
 
 and moderate additional memory cost (the queue) compared to directly
@@ -103,7 +103,7 @@ Let's elaborate these points a little more.
 Graphics intense applications like simulations and games often work with *back buffers* for
 improving the visual experience. A back buffer is a temporarily invisible graphics context
 used to draw on during a certain time frame. On completion that graphics context is made
-visible then. Intermediate flicker effects are minimized by this technique. 
+visible then. Intermediate flicker effects are minimized by this technique.
 A _g2_ object, while at first collecting graphics commands and finally rendering them,
 is acting similar to a back buffer.
 
@@ -122,7 +122,7 @@ Assume a graphics application managing geometric shapes. The applications model 
 primarily consist of a container holding objects representing shapes.
 Discussing now the problem, how to render the shapes (the *view* in MVC) may lead
 to the demand, to strictly separate the model from the view. But then, who knows better
-how to draw a shape than the shape itself? 
+how to draw a shape than the shape itself?
 
 ```javascript
 class Circle {
@@ -153,7 +153,7 @@ suitable renderer later!"_
 
 ### Feature Details
 
-The function call `g2()` works as a constructor [without](http://javascript.crockford.com/prototypal.html) 
+The function call `g2()` works as a constructor [without](http://javascript.crockford.com/prototypal.html)
 [requiring](http://www.2ality.com/2013/07/defending-constructors.html) `new`. The implementation
 concept is more _functional_ than _object oriented_. _g2_ inherently has
 no knowledge of the size of the graphical viewport - think of an infinite canvas in both dimensions -

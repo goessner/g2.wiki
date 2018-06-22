@@ -6,7 +6,7 @@ Following style properties are supported:
 
 Property | Type | Default | Comment
 ------------ |:----------:|--------| -------
-`fs` | string | `"transparent"` | Fill color. 
+`fs` | string | `"transparent"` | Fill color.
 `ls` | string | `"black"` | Stroke color.
 `lw` | float | `1` | Line width.
 `lc` | string | `"butt"` | Line cap [`butt`, `round` and `square`].
@@ -16,7 +16,7 @@ Property | Type | Default | Comment
 `sh` | array | `[0,0,0,"transparent"]` | Shadow values array<br> [`x-offset`,`y-offset`,`blur`,`color`].
 `thal` | string | `"start"` | Text horizontal alignment [`'start'`,`'end'`,<br>`'left'`,`'right'`,`'center'`].
 `tval` | string | `"alphabetic"` | Text vertical alignment [`'top'`,`'hanging'`,<br>`'middle'`,`'alphabetic'`,<br>`'ideographic'`,`'bottom'`].
-`font` | string | `"normal 14px serif"` | [Font](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font) [styling](https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-font) 
+`font` | string | `"normal 14px serif"` | [Font](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font) [styling](https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-font)
 
 ### Example 1
 ```html
@@ -32,7 +32,7 @@ Property | Type | Default | Comment
 ```
 ![element style](img/elemstyle.png)
 
-_g2_ also maintains a graphics state stack similar to the HTML canvas context. 
+_g2_ also maintains a graphics state stack similar to the HTML canvas context.
 So It manages current transformations and global style properties.
 
 Following commands manipulate the state stack:
@@ -75,7 +75,7 @@ Property | Type | Default | Comment
             .end()
             .rec({x:320,y:20,b:80,h:50})
             .txt({str:"four",x:360,y:45,...fs1})
-        .end()    
+        .end()
         .exe(ctx);
 </script>
 ```
@@ -115,7 +115,7 @@ Fonts are manipulated throught the `font` property.
 _g2_ utilizes css styling methods.
 
 Read more about font styling
-[here](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font) 
+[here](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font)
 and
 [here](https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-font):
 ```

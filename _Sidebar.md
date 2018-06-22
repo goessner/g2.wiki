@@ -8,3 +8,5 @@
   * [Insert](../wiki/insert)
   * [Animation](../wiki/animation)
   * [Interactivity](../wiki/interactivity)
+  * [Extension: g2.ext](../wiki/g2.ext)
+  * [Extension: g2.mec](../wiki/g2.mec)

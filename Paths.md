@@ -13,15 +13,15 @@ Command | HTML Canvas | SVG | Result
 `z()` | `closePath`| `Z` | Close path
 
 Drawing a path works somewhat like a pen plotter. With _pen up_ you can move to an arbitrary position.
-With _pen down_ lines or curves can be drawn. The pen always has a _current position_. 
+With _pen down_ lines or curves can be drawn. The pen always has a _current position_.
 
 ![arcs](img/arcs.png)
 
-It might be worth to have a closer look at the compact and comfortable arc `a` command. The first 
-parameter `dw` defines the angular region &phi; of the arc, which can be positiv or negativ. In case of 
+It might be worth to have a closer look at the compact and comfortable arc `a` command. The first
+parameter `dw` defines the angular region &phi; of the arc, which can be positiv or negativ. In case of
 &phi; = 0 a straight line is drawn. The amount of &phi; cannot get greater or equal to 2&pi;, which represents a circle.
 You would rarely want to have a full circle inside of a path. If you really do so, you might
-use two consecutive semicircles instead. The last two parameters `x` and `y` are the coordinates 
+use two consecutive semicircles instead. The last two parameters `x` and `y` are the coordinates
 of the target point.
 
 When a path has been completely defined, it can be drawn by a single `stroke`, `fill` or `drw`
