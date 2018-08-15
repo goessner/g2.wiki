@@ -5,7 +5,7 @@ Two consecutive commands `cir-txt` are building the command queue. Then these co
 addressing a particular canvas context.
 ```html
 <canvas id="c" width="100" height="100"></canvas>
-<script src="g2.js"></script>
+<script src="g2.core.js"></script>
 <script>
     ctx = document.getElementById("c").getContext("2d");
     g2().cir({x:50,y:50,r:40,fs:"moccasin",ls:"maroon",lw:3})
@@ -20,7 +20,7 @@ Path definitions are similar to canvas notation while using short SVG syntax.
 Note the simplicity of arc declarations.
 ```html
 <canvas id="c" width="200" height="200"></canvas>
-<script src="g2.js"></script>
+<script src="g2.core.js"></script>
 <script>
     const ctx = document.getElementById("c").getContext("2d"),
           pi = Math.PI,
@@ -49,7 +49,7 @@ It is easy to reuse predefined geometry by defining multiple g2 objects. Styles 
 by g2 children from their parents. Read more at [Reuse](./reuse)
 ```html
 <canvas id="c" width="400" height="120"></canvas>
-<script src="g2.js"></script>
+<script src="g2.core.js"></script>
 <script>
     const ctx = document.getElementById("c").getContext("2d"),
         pi = Math.PI,
@@ -79,7 +79,7 @@ Read more at [View](./view)
 ```html
 <canvas id="c1" width="200" height="100"></canvas>
 <canvas id="c2" width="200" height="100"></canvas>
-<script src='./g2.js'></script>
+<script src='./g2.core.js'></script>
 <script>
    const star = "M100,10L123.5,82.4L61,37.6L138,37.6L76.5,82.4Z",
          ctx1 = document.getElementById("c1").getContext("2d"),
@@ -102,7 +102,7 @@ They can be changed at 'run time' and display changes in the next rendering via 
 
 ```html
 <canvas id="c"></canvas>
-<script src="./g2.js"></script>
+<script src="./g2.core.js"></script>
 <script>
   const ctx = document.getElementById("c").getContext("2d");
   let radius = 10, color = "rgb(0,255,0)", x = 10,

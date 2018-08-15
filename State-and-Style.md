@@ -21,7 +21,7 @@ Property | Type | Default | Comment
 ### Example 1
 ```html
 <canvas id="c" width="100" height="100"></canvas>
-<script src='g2.js'></script>
+<script src='g2.core.js'></script>
 <script>
     const ctx=document.getElementById("c").getContext("2d"),
           style={ls:"red",lw:3,fs:"ddd"};
@@ -55,7 +55,7 @@ Property | Type | Default | Comment
 ### Example 2
 ```html
 <canvas id="c" width="450" height="100"></canvas>
-<script src='g2.js'></script>
+<script src='g2.core.js'></script>
 <script>
     const ctx=document.getElementById("c").getContext("2d"),
         fs1={fs:"darkolivegreen",font:"24px serif"},
@@ -84,7 +84,7 @@ Property | Type | Default | Comment
 ### Example Yinyang
 ```html
 <canvas id="c" width="100" height="100"></canvas>
-<script src='g2.js'></script>
+<script src='g2.core.js'></script>
 <script>
     const ctx=document.getElementById("c").getContext("2d"),
           pi = Math.PI, dark = "#444", light = "#eee";

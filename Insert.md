@@ -73,7 +73,7 @@ g2().use({grp:world,x:0,y:0})
 
 ```html
 <canvas id="c" width="550" height="100" position="absolute"></canvas>
-<script src='g2.js'></script>
+<script src='g2.core.js'></script>
 <script>
     const ctx=document.getElementById("c").getContext("2d"),
           g=g2();

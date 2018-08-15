@@ -70,7 +70,7 @@ HTML input elements can be used to modify graphics related data.
 <input id="range" type="range" style="min-width:275px;vertical-align:middle;margin:0;padding:0"
        min="0" max="360" value="0" step="1" />
 <output id="output" for="range" style="text-align:right;">0</output>
-<script src='g2.js'></script>
+<script src='g2.core.js'></script>
 <script>
     function position(phi) {
         const sp = Math.sin(phi), cp = Math.cos(phi),
@@ -141,7 +141,7 @@ Here is a clearly written in depth article about [HTML canvas layering](http://w
     <canvas id="fg" width="641" height="481" style="position:absolute;"></canvas>
 </div>
 <p>Select square by pointer and drag it.</p>
-<script src='g2.js'></script>
+<script src='g2.core.js'></script>
 <script>
     function onbuttondown(e) {                                      // select square at pointer location.
         const x = e.clientX - Math.floor(viewport.left),

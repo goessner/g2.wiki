@@ -70,7 +70,7 @@ main _g2_ object to the service function.
 ### Example 2 Enhanced
 ```html
 <canvas id="c" width="550" height="100"></canvas>
-<script src='g2.js'></script>
+<script src='g2.core.js'></script>
 <script>
     const ctx=document.getElementById("c").getContext("2d");
     function rollingWheel(g) {
@@ -105,7 +105,7 @@ Use is exceptionally useful if the same element is used over and over again
 ```javascript
 <canvas id="c1" width=200, height=200 style="border:1px solid black"></canvas>
 <canvas id="c2" width=200, height=200 style="border:1px solid black"></canvas>
-<script src="./g2.js"></script>
+<script src="./g2.core.js"></script>
 <script>
     const pi = Math.PI,
           ctx1 = document.getElementById('c1').getContext('2d'),
