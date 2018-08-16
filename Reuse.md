@@ -10,7 +10,9 @@ Command | Comment
 `use({grp})` | Reference `grp`'s commands while applying transformation and style property values which are additionaly provided to it.
 `ins(fn)` | Invoke functions at 'define time' or objects at 'run time'. For more information how to use `ins` read [here](./insert)
 
-#### `use`
+### `use`
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+use)
+
 `use` references the command queue of another _g2_ object. So any modifications of the commands of
 that referenced external object are fully transparent and thus visible in all `use`ing instances.
 At rendering time the commands of the referenced _g2_ are executed each time ... not copied. Do not call
@@ -92,6 +94,8 @@ main _g2_ object to the service function.
 ```
 
 ### Example 2 with `ins`
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+ins)
+
 ```html
 ...
      g.grid()

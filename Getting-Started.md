@@ -16,6 +16,8 @@ addressing a particular canvas context.
 ![Hello circle](img/hellocircle.png)
 
 #### Path
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+p)
+
 Path definitions are similar to canvas notation while using short SVG syntax.
 Note the simplicity of arc declarations.
 ```html
@@ -45,6 +47,8 @@ Note the simplicity of arc declarations.
 ![umbrella](img/umbrella.png)
 
 #### Grouping and Reuse
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+use)
+
 It is easy to reuse predefined geometry by defining multiple g2 objects. Styles can be inherited
 by g2 children from their parents. Read more at [Reuse](./reuse)
 ```html
@@ -72,6 +76,8 @@ by g2 children from their parents. Read more at [Reuse](./reuse)
 ![car](img/car.png)
 
 #### View Transformation
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+view)
+
 Once built, a graphics command queue can be used to address multiple renderers.
 Renderer instances can also be placed on top of each other.
 So _g2_ supports a cheap layering technique. Please note the ability to use SVG path strings.

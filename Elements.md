@@ -11,6 +11,7 @@ Element | Canvas | SVG | Result
 `img({uri,x,y,b,h,`<br>`    xoff,yoff,dx,dy})` | `drawImage`| `image` | Image element by URI, anchor point, width, height, offset and range.
 
 #### `ply` Element
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+ply)
 
 The `ply` command expects an object with a `pts` property.
 This property can have different formats, for each of which there must be provided an individual
@@ -35,6 +36,7 @@ closed flags.
 
 
 ### Text
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+txt)
 
 Text is supported by the `txt` command. One property of `txt`, `str` specifies the text string. The next two
 `x` and `y` determine the anchor position of the text element. `w` describes the rotation angle and
@@ -51,10 +53,10 @@ const style={ls:"red",lw:3,fs:"ddd"};
 
 
 ### Images
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+img)
 
 Images can be inserted by the `img` command. The `uri` property is the URI of the image, which
 can also be a  _data:url_.
 
-When referencing images the execution of the command queue will be delayed until all images
-have been completely loaded. This also applies to images inside of `use`'ed _g2_ objects.
+Images are drawn when they are finished loading, so dependend on the size of an image it is possible, that the display of the image is delayed.
 If an image can not be loaded, it will be replaced by a broken-image symbol.

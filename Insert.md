@@ -1,5 +1,7 @@
 _g2_ is capable of embedding code into the command queue via the `ins()` method.
 
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+ins)
+
 Method | Comment
 -------- |-------
 `ins(fn)` | Embed functions into _g2_ queue.

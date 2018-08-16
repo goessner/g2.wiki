@@ -123,6 +123,8 @@ For example, after the following statement:
 
     context.font = 'italic 400 12px/2 Unknown Font, sans-serif';
 
-...the expression context.font would evaluate to the string "italic 12px "Unknown Font", sans-serif". The "400" font-weight doesn't appear because that is the default value. The line-height doesn't appear because it is forced to "normal", the default value.
+...the expression context.font would evaluate to the string "italic 12px "Unknown Font", sans-serif".
+The "400" font-weight doesn't appear because that is the default value.
+The line-height doesn't appear because it is forced to "normal", the default value.
 ```
 The `font` property accepts strings in the presented format.

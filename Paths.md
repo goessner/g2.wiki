@@ -2,6 +2,8 @@ Path commands are low level commands. The names and parameters are adopted from 
 See [HTML canvas](https://developer.mozilla.org/de/docs/Web/API/CanvasRenderingContext2D)
 and [SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths) documentation for details.
 
+[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+p)
+
 Command | HTML Canvas | SVG | Result
 -------- | ------- | ---------- | --------
 `p()`   | `beginPath` | `path` | Start a new path. Previous path commands are discarded.
