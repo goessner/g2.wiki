@@ -1,23 +1,17 @@
-Let's start with a quick tour of g2's features and look at it by examples.
+Let's start with a quick tour of g2.core's features and look at it by short examples.
+For a more thorough explanation please make use of the sidebar.
 
-#### Hello Circle
-Two consecutive commands `cir-txt` are building the command queue. Then these commands are executed
-addressing a particular canvas context.
-```html
-<canvas id="c" width="100" height="100"></canvas>
-<script src="g2.core.js"></script>
-<script>
-    ctx = document.getElementById("c").getContext("2d");
-    g2().cir({x:50,y:50,r:40,fs:"moccasin",ls:"maroon",lw:3})
-        .txt({str:"Hello",x:50,y:55,w:0,thal:"center",font:"24px serif",ls:"maroon"})
-        .exe(ctx);
-</script>
-```
-![Hello circle](img/hellocircle.png)
+  * [Paths](#paths)
+  * [Elements](#elements)
+  * [State and Style](#style)
+  * [View](#view)
+  * [Grouping and Reuse](#reuse)
+  * [Insert](#insert)
+  * [Animation](#animation)
+  * [Interactivity](#interactivity)
 
-#### Path
-[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+p)
-
+<a name="paths"></a>
+#### Paths
 Path definitions are similar to canvas notation while using short SVG syntax.
 Note the simplicity of arc declarations.
 ```html
@@ -46,11 +40,59 @@ Note the simplicity of arc declarations.
 ```
 ![umbrella](img/umbrella.png)
 
-#### Grouping and Reuse
-[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+use)
+Read more about how paths are used [here](../wiki/paths).
 
+<a name="elements"></a>
+#### Elements
+Two consecutive commands `cir-txt` are building the command queue. Then these commands are executed
+addressing a particular canvas context.
+```html
+<canvas id="c" width="100" height="100"></canvas>
+<script src="g2.core.js"></script>
+<script>
+    ctx = document.getElementById("c").getContext("2d");
+    g2().cir({x:50,y:50,r:40,fs:"moccasin",ls:"maroon",lw:3})
+        .txt({str:"Hello",x:50,y:55,w:0,thal:"center",font:"24px serif",ls:"maroon"})
+        .exe(ctx);
+</script>
+```
+
+![Hello circle](img/hellocircle.png)
+
+Read more about how elements are used [here](./elements).
+
+<a name="view"></a>
+
+#### View transformation
+Once built, a graphics command queue can be used to address multiple renderers.
+Renderer instances can also be placed on top of each other.
+So _g2_ supports a cheap layering technique. Please note the ability to use SVG path strings.
+```html
+<canvas id="c1" width="200" height="100"></canvas>
+<canvas id="c2" width="200" height="100"></canvas>
+<script src='./g2.core.js'></script>
+<script>
+   const star = "M100,10L123.5,82.4L61,37.6L138,37.6L76.5,82.4Z",
+         ctx1 = document.getElementById("c1").getContext("2d"),
+         ctx2 = document.getElementById("c2").getContext("2d"),
+         vw = {x:0,y:0,scl:1},
+         g = g2().view(vw).drw({d:star,lw:4,ls:"#080",fs:"#0f0",sh:[8,8,8,"black"]});
+
+    g.exe(ctx1);
+    vw.x = -225; vw.y = -50; vw.scl = 2.5;
+    g.exe(ctx2);
+</script>
+
+```
+![star1](img/star-1.png)![star2](img/star-2.png)
+
+Read more about how the view is transformed [here](./view).
+
+<a name="reuse"></a>
+
+#### Grouping and Reuse
 It is easy to reuse predefined geometry by defining multiple g2 objects. Styles can be inherited
-by g2 children from their parents. Read more at [Reuse](./reuse)
+by g2 children from their parents.
 ```html
 <canvas id="c" width="400" height="120"></canvas>
 <script src="g2.core.js"></script>
@@ -75,32 +117,29 @@ by g2 children from their parents. Read more at [Reuse](./reuse)
 ```
 ![car](img/car.png)
 
-#### View Transformation
-[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+view)
+Read more about how reuse is used [here](./reuse).
 
-Once built, a graphics command queue can be used to address multiple renderers.
-Renderer instances can also be placed on top of each other.
-So _g2_ supports a cheap layering technique. Please note the ability to use SVG path strings.
-Read more at [View](./view)
-```html
-<canvas id="c1" width="200" height="100"></canvas>
-<canvas id="c2" width="200" height="100"></canvas>
-<script src='./g2.core.js'></script>
-<script>
-   const star = "M100,10L123.5,82.4L61,37.6L138,37.6L76.5,82.4Z",
-         ctx1 = document.getElementById("c1").getContext("2d"),
-         ctx2 = document.getElementById("c2").getContext("2d"),
-         vw = {x:0,y:0,scl:1},
-         g = g2().view(vw).drw({d:star,lw:4,ls:"#080",fs:"#0f0",sh:[8,8,8,"black"]});
+#### Insert
 
-    g.exe(ctx1);
-    vw.x = -225; vw.y = -50; vw.scl = 2.5;
-    g.exe(ctx2);
-</script>
+Read more about how ins is used [here](./insert).
 
-```
-![star1](img/star-1.png)![star2](img/star-2.png)
+#### Animation
 
+Read more about how animations are used [here](./animation).
+
+#### Interactivity
+
+Read more about interactive rendering [here](./interactivity).
+
+#### Extensions
+
+Read more about g2's extensions here:
+* [g2.ext](./Extension:g2.ext)
+* [g2.mec](./Extension:g2.mec)
+* [g2.chart](./Extension:g2.chart)
+
+
+// TODO: Put this in animation or interactivity.
 ### Arrow notation
 
 `g2` commands don't have to be declared with static parameters.
