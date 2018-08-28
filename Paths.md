@@ -2,7 +2,8 @@ Path commands are low level commands. The names and parameters are adopted from 
 See [HTML canvas](https://developer.mozilla.org/de/docs/Web/API/CanvasRenderingContext2D)
 and [SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths) documentation for details.
 
-[See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+p)
+Click [here](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+p) for the API
+Reference.
 
 Command | HTML Canvas | SVG | Result
 -------- | ------- | ---------- | --------
@@ -14,20 +15,22 @@ Command | HTML Canvas | SVG | Result
 `a({dw,x,y})` | `arcTo` | `A` | Create arc segment
 `z()` | `closePath`| `Z` | Close path
 
-Drawing a path works somewhat like a pen plotter. With _pen up_ you can move to an arbitrary position.
-With _pen down_ lines or curves can be drawn. The pen always has a _current position_.
+Drawing a path works somewhat like a pen plotter. With *pen up* you can move to an arbitrary position.
+With *pen down* lines or curves can be drawn. The pen always has a *current position*.
 
 ![arcs](img/arcs.png)
 
 It might be worth to have a closer look at the compact and comfortable arc `a` command. The first
-parameter `dw` defines the angular region &phi; of the arc, which can be positiv or negativ. In case of
-&phi; = 0 a straight line is drawn. The amount of &phi; cannot get greater or equal to 2&pi;, which represents a circle.
-You would rarely want to have a full circle inside of a path. If you really do so, you might
+parameter `dw` defines the angular region &phi; of the arc, which can be positive or negative.
+In case of &phi; = 0 a straight line is drawn. The amount of &phi; cannot get greater or equal to
+2&pi;, which would represent a circle.
+You would rarely want to have a full circle inside of a path, but if you really do so, you might
 use two consecutive semicircles instead. The last two parameters `x` and `y` are the coordinates
 of the target point.
 
 When a path has been completely defined, it can be drawn by a single `stroke`, `fill` or `drw`
-command. Avoid invoking multiple drawing commands -- f.e. `stroke` and `fill` following a path definition.
+command. Avoid invoking multiple drawing commands, f.e. `stroke` and `fill` following a path
+definition.
 It might work with a HTML canvas 2D renderer, but it won't work with SVG.
 
 Command | HTML Canvas | Result

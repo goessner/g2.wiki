@@ -1,5 +1,4 @@
 Let's start with a quick tour of g2.core's features and look at it by short examples.
-For a more thorough explanation please make use of the sidebar.
 
   * [Paths](#paths)
   * [Elements](#elements)
@@ -9,6 +8,9 @@ For a more thorough explanation please make use of the sidebar.
   * [Insert](#insert)
   * [Animation](#animation)
   * [Interactivity](#interactivity)
+  * [Extensions](#extensions)
+
+For a more thorough explanation please make use of the sidebar.
 
 <a name="paths"></a>
 #### Paths
@@ -119,24 +121,32 @@ by g2 children from their parents.
 
 Read more about how reuse is used [here](./reuse).
 
+<a name="insert"></a>
+
 #### Insert
 
 Read more about how ins is used [here](./insert).
+
+<a name="animation"></a>
 
 #### Animation
 
 Read more about how animations are used [here](./animation).
 
+<a name="interactivity"></a>
+
 #### Interactivity
 
 Read more about interactive rendering [here](./interactivity).
 
+<a name="extensions"></a>
+
 #### Extensions
 
 Read more about g2's extensions here:
-* [g2.ext](./Extension:g2.ext)
-* [g2.mec](./Extension:g2.mec)
-* [g2.chart](./Extension:g2.chart)
+* [g2.ext](./g2.ext.md)
+* [g2.mec](./g2.mec.md)
+* [g2.chart](./g2.chart.md)
 
 
 // TODO: Put this in animation or interactivity.
