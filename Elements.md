@@ -79,13 +79,14 @@ To prevent that `g2` can also be issued asynchronously.
 
     (async () => {
         await img.exe(ctx2);
-        await cir.exe(ctx2);
+        cir.exe(ctx2);
     })();
 </script>
 ```
 ![pre](img/nopre.png)![nopre](img/pre.png)
 
 These images represent `c1` and `c2` in this order.
+Please note that within one command queue all commands are rendered in expected order.
 
 If an image can not be loaded, it will be replaced by a broken-image symbol:
 

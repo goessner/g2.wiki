@@ -1,9 +1,7 @@
-`g2` is capable of reusing pre-existing g2-objects via `use()` and `ins()`.
+`g2` is capable of reusing pre-existing g2-objects via `use()`, `ins()` or simply as predefined command queue.
 
 * `use` command for _multiple reuse_ with idividual transform and styling
 * `ins` method/command for _single (re)use_ of command groups
-
-
 
 Command | Comment
 -------- |-------
@@ -106,7 +104,7 @@ main _g2_ object to the service function.
 
 ### Example 3
 Use is exceptionally useful if the same element is used over and over again
-```javascript
+```html
 <canvas id="c1" width=200, height=200 style="border:1px solid black"></canvas>
 <canvas id="c2" width=200, height=200 style="border:1px solid black"></canvas>
 <script src="./g2.core.js"></script>
@@ -146,3 +144,12 @@ to do - especially no copying, which is very efficient.
 
 So the `use` command allows easy integration of external functions into _g2_'s method chain.
 
+### Predefined command queues
+
+Please note that predefined command queues can also be used without any manipulation of their styling,
+as shown in previous occasions.
+
+```javascript
+    const block = g2().rec({b:20,h:20,x:50,y:100,fs:"burlywood",ls:"saddlebrown"});
+    block.exe(ctx);
+```

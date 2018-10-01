@@ -1,4 +1,4 @@
-_g2_ allows styling of its element commands.
+_g2_ allows styling of its commands.
 Color values are CSS colors as strings [hex colors, color names, rgb and rgba colors].
 You can also reference values from other style properties by their name via string `"@name"` (see example 2 below).
 
