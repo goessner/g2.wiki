@@ -78,8 +78,8 @@ To prevent that `g2` can also be issued asynchronously.
     cir.exe(ctx1); // than the circle to be drawn
 
     (async () => {
-        await img.exe(ctx2);
-        cir.exe(ctx2);
+        await img.exe(ctx2); // Now the execution waits for this queue to be finished
+        cir.exe(ctx2);       // And the circle will be drawn on top of the image
     })();
 </script>
 ```
