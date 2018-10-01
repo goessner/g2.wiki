@@ -15,7 +15,7 @@ Element | Canvas | SVG | Result
 
 The `ply` command expects an object with a `pts` property.
 This property can have different formats, for each of which there must be provided an individual
-array iterator. _g2_ implements three standard iterators which need not be specified by last `itr` argument.
+array iterator. _g2_ implements three standard iterators:
 
 Property Format | comment
 -------- | -------
@@ -58,27 +58,35 @@ Images can be inserted by the `img` command. One property, `uri`, is the URI of 
 can also be a  _data:url_. `img` has a lot of properties for the desired representation of the
 image. `x,y` define the position of the upper left corner, `b,h` the breath and height,
 `xoff, yoff` create an offset and `dx,dy` a region for the image.
-Images can also have a `pre` flag. This means that `g2` assumes the image to be preloaded.
-If this is not set, the image will be loaded, but it is likely it will be drawn over all other drawings.
-To prevent that, `g2` also offers a `preloadImages` method, which accepts an `uri`-Array and a function,
-which will be executed when all images are loaded.
+
+Images are rendered asynchronously. The command queue stops when the image is to be drawn and continues after that.
+If more than one command queue is issued on one context, it may happen that the order of drawings is inconsistent.
+To prevent that `g2` can also be issued asynchronously.
 
 ```html
 <canvas id="c1" height="250px" width="500px"></canvas>
 <canvas id="c2" height="250px" width="500px"></canvas>
-<script src="../g2/src/g2.core.js"></script>
+<script src="../../g2/src/g2.core.js"></script>
 <script>
     const ctx1 = document.getElementById("c1").getContext("2d");
     const ctx2 = document.getElementById("c2").getContext("2d");
-    const photo = "./img/photo.jpg";
-    const g = g2().img({uri:photo,b:500,h:250}).cir({x:400,y:200,r:30,fs:"orange"});
+    const photo = "../img/photo.jpg";
+    const img = g2().img({uri:photo,b:500,h:250});
+    const cir = g2().cir({x:400,y:200,r:30,fs:"orange"});
 
-    g.exe(ctx1);
-    g2.preloadImages([photo], () => g.exe(ctx2));
+    img.exe(ctx1); // The image takes longer to load
+    cir.exe(ctx1); // than the circle to be drawn
+
+    (async () => {
+        await img.exe(ctx2);
+        await cir.exe(ctx2);
+    })();
 </script>
 ```
 ![pre](img/nopre.png)![nopre](img/pre.png)
 
 These images represent `c1` and `c2` in this order.
 
-If an image can not be loaded, it will be replaced by a broken-image symbol.
+If an image can not be loaded, it will be replaced by a broken-image symbol:
+
+![broken](img/broken_image.png)

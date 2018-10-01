@@ -176,10 +176,8 @@ _g2_ basically supports
   * `use`
 * render the command queue to a graphics context.
   * `exe`
-* conditional method chaining
-  * `when`
 * viewport manipulation methods.
-  * `view, cartesian`
+  * `view`
 * embedding javascript functions
   * `ins`
 * HTML canvas 2D interface.
