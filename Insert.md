@@ -25,15 +25,17 @@ _Note: Avoid invoking arbitrary javascript snippets in `ins` argument list, as t
 
 ```javascript
 const ctx = document.getElementById("c").getContext("2d"),
-      node = { fill:'lime', g2() { return g2().cir({x:160,y:50,r:15,fs:this.fill,lw:4,sh:[8,8,8,"gray"]})} };
+    node = { fill:'lime', g2() {
+        return g2().cir({x:160,y:50,r:15,fs:this.fill,lw:4,sh:[8,8,8,"gray"]})}
+        };
 let   color = 'red';
 
 g2().cir({x:40,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})
-  .ins(()=>{color='green'})
-  .cir({x:80,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})
-  .ins((g)=>g.cir({x:120,y:50,r:15,fs:'orange',lw:4,sh:[8,8,8,"gray"]}))
-  .ins(node)
-  .exe(ctx)
+    .ins(()=>{color='green'})
+    .cir({x:80,y:50,r:15,fs:color,lw:4,sh:[8,8,8,"gray"]})
+    .ins((g)=>g.cir({x:120,y:50,r:15,fs:'orange',lw:4,sh:[8,8,8,"gray"]}))
+    .ins(node)
+    .exe(ctx)
 ```
 ![circles](img/circles.png)
 
@@ -71,7 +73,7 @@ g2().use({grp:world,x:0,y:0})
 
 ### Conditional Rendering
 
-`ins` is capable of invoking javascript. This characteristic can be easily used to manipulate the command queue to fit certain conditions.
+`ins` is capable of invoking javascript. This characteristic can be easily used to manipulate the command queue to fit certain conditions. Read more about animations [here](https://github.com/goessner/g2/wiki/animation)
 
 ```html
 <canvas id="c" width="550" height="100" position="absolute"></canvas>

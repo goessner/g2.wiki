@@ -1,3 +1,4 @@
+
 Even though _g2_ is no animation library, it is quite easy to animate graphics. We focus here on canvas based graphics
 as SVG has powerful inherent animation capabilities.
 
@@ -15,31 +16,27 @@ The most primitive way is to always create a new command queue in the callback f
 
 ### Example
 ```javascript
-const g = g2(), x0 = 50, y0 = 50, r = 40, dphi = 0.02;
-let phi = 0;
-
-function render() {
-    const x=x0+r*Math.sin(phi),y=y0+r*Math.cos(phi);
-    // draw pendulum ...
-    g.del()                                // delete all commands in the queue ...
-        .clr()                             // clear the renderers viewport ...
+    const g = g2(), x0 = 50, y0 = 50, r = 40, dphi = 0.02;
+    let phi = 0;
+    function render() {
+        const x=x0+r*Math.sin(phi),y=y0+r*Math.cos(phi);
+        // draw pendulum ...
+        g.del()                                 // delete all commands in the queue ...
+        .clr()                                  // clear the renderers viewport ...
         .ply({pts:[44,40,56,40,x0,y0],closed:true,fs:"#ddd"})
-        .lin({x1:x0,y1:y0,x2:x,y2:y,lw:3}) // pendulum begins ..
-        .cir({x:x0,y:y0,r:3,fs:"#ddd"})    // .. and ends here.
+        .lin({x1:x0,y1:y0,x2:x,y2:y,lw:3})      // pendulum begins ..
+        .cir({x:x0,y:y0,r:3,fs:"#ddd"})         // .. and ends here.
         .cir({x:x,y:y,r:8,fs:"#ddd"})
         .exe(ctx);
-    phi += dphi;                           // increment angle ...
-    requestAnimationFrame(render);         // requedst browser to call 'render' again ...
-}
-render();                                  // initial render call.
+        phi += dphi;                            // increment angle ...
+        requestAnimationFrame(render);          // requedst browser to call 'render' again ...
+    }
+    render();                                   // initial render call.
 ```
 ![anim-1](img/anim-1.gif)
 
-(animated gif)
-see [example](https://goessner.github.io/g2/examples/anim-1.html)
-
-The most important thing with animation is, to always delete the command queue by `del`, as otherwise the queue array is
-ever growing - which is often not visible due to the `clr` command - and from some time on the animation gets jerky.
+The most important thing with animation is to always delete the command queue by `del`, as otherwise the queue array is
+ever growing - which is often not visible due to the `clr` command, but the execution gets jerky in the long run.
 
 Not using `clr` is not as criticle, because previous positions are permanently visible. Sometimes this is exactly
 what we want.
@@ -74,7 +71,7 @@ in the render function. During animation the complete graphics command queue is 
 command. Please remember that drawing occurs completely at rendering time controlled by `exe` in a very compact
 time. So animation is very smooth, as _g2_'s command queue works like a back buffer.
 
-See [_g2_ clock](https://goessner.github.io/g2/examples/clock.html) as another example using that technique.
+See [_g2_ clock](https://github.com/goessner/g2/blob/master/sample/wiki-samples/clock.html) as another example using that technique.
 
 In fact the example above could be improved even more as the pendulum - as a rigid body - could be defined only once
 and then transformed via `use` to its current position each time step. One can also think about replacement of that
@@ -111,6 +108,3 @@ function render(time) {
 render();
 ```
 ![anim-3](img/anim-3.gif)
-
-(animated gif)
-see [example](https://goessner.github.io/g2/examples/anim-3.html)
