@@ -10,3 +10,4 @@
   * [Interactivity](../wiki/interactivity)
   * [Extension: g2.ext](../wiki/g2.ext)
   * [Extension: g2.mec](../wiki/g2.mec)
+  * [Extension: g2.chart](../wiki/g2.chart)
