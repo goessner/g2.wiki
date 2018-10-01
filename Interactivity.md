@@ -49,10 +49,6 @@ render();
 ```
 ![map](img/map.gif)
 
-(animated gif)
-see [example](https://goessner.github.io/g2/examples/map.html)
-
-
 
 Updating the command queue can occur directly in event handlers and drawing via `exe` is preferrably
 done in the `render` function.
@@ -120,8 +116,6 @@ HTML input elements can be used to modify graphics related data.
 </script>
 ```
 ![map](img/cross.gif)
-(animated gif)
-see [example](https://goessner.github.io/g2/examples/cross.html)
 
 This example again uses an advantageous separation of static and dynamic geometry (s. [Animation](./Animation)).
 
@@ -217,5 +211,3 @@ Here is a clearly written in depth article about [HTML canvas layering](http://w
 </script>
 ```
 ![layer](img/layer.gif)
-(animated gif)
-see [layer example](https://goessner.github.io/g2/examples/layer.html)
