@@ -61,32 +61,20 @@ image. `x,y` define the position of the upper left corner, `b,h` the breath and 
 
 Images are rendered asynchronously. The command queue stops when the image is to be drawn and continues after that.
 If more than one command queue is issued on one context, it may happen that the order of drawings is inconsistent.
-To prevent that `g2` can also be issued asynchronously.
 
 ```html
-<canvas id="c1" height="250px" width="500px"></canvas>
-<canvas id="c2" height="250px" width="500px"></canvas>
+<canvas id="c" height="250px" width="500px"></canvas>
 <script src="../../g2/src/g2.core.js"></script>
 <script>
-    const ctx1 = document.getElementById("c1").getContext("2d");
-    const ctx2 = document.getElementById("c2").getContext("2d");
+    const ctx = document.getElementById("c").getContext("2d");
     const photo = "../img/photo.jpg";
-    const img = g2().img({uri:photo,b:500,h:250});
-    const cir = g2().cir({x:400,y:200,r:30,fs:"orange"});
 
-    img.exe(ctx1); // The image takes longer to load
-    cir.exe(ctx1); // than the circle to be drawn
-
-    (async () => {
-        await img.exe(ctx2); // Now the execution waits for this queue to be finished
-        cir.exe(ctx2);       // And the circle will be drawn on top of the image
-    })();
+    g2().img({uri:photo,b:500,h:250})
+        .rec({x:200,y:20,b:50,h:30})
+        .exe(ctx);
 </script>
 ```
-![pre](img/nopre.png)![nopre](img/pre.png)
-
-These images represent `c1` and `c2` in this order.
-Please note that within one command queue all commands are rendered in expected order.
+![pre](img/img.png)
 
 If an image can not be loaded, it will be replaced by a broken-image symbol:
 
