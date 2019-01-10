@@ -99,9 +99,7 @@ Property | Type | Default | Comment
                 .z()
                 .fill()
                 .cir({x:0,y:-10,r:3})
-                .beg({ls:light,fs:"@ls"})
-                    .cir({x:0,y:10,r:3})
-                .end()
+                .cir({x:0,y:10,r:3,ls:light,fs:"@ls"})
             .end()
         .end()
         .exe(ctx);
