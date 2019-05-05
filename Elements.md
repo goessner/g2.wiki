@@ -57,7 +57,8 @@ const style={ls:"red",lw:3,fs:"ddd"};
 Images can be inserted by the `img` command. One property, `uri`, is the URI of the image, which
 can also be a  _data:url_. `img` has a lot of properties for the desired representation of the
 image. `x,y` define the position of the upper left corner, `b,h` the breath and height,
-`xoff, yoff` create an offset and `dx,dy` a region for the image.
+`xoff, yoff` create an offset, `sb,sh` a region for the image and `sx, sy` may crop the image.
+It can be scaled with `scl`.
 
 Images are rendered asynchronously. The command queue stops when the image is to be drawn and continues after that.
 If more than one command queue is issued on one context, it may happen that the order of drawings is inconsistent.
