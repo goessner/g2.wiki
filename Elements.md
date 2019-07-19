@@ -38,18 +38,21 @@ Just fill an array in the appropriate format and render it.
 ```js
 const arr = []; // array to be filled
 let i = 0;      // iterator
+let forward = true;
 (function render() {
-    i+=1;
-    // Fill array with values
-    arr.push({x: Math.cos(i / 20) * 40, y: Math.sin(i / 20) * 40});
-    // If the array gets too large, we remove the first entry
-    if (arr.length > 150) {
-        arr.shift();
+    i+=0.5;
+    // Fill array with values when going forward
+    forward ? arr.push({x: Math.cos(Math.PI * i / 60 ) * 40, y: Math.sin(Math.PI * i / 20) * 40}) 
+    // And remove values otherwise
+            : arr.shift();
+    // Toggle direction when path closes
+    if (arr.length === 240 || arr.length === 0) {
+        forward = !forward;
     }
     g2().del()
         .clr()
         .view({x: 75,y: 50})
-        .ply({pts:arr,fs:'red',ls:'blue',lw:3}) // render this array.
+        .ply({pts:arr,ls:'blue',lw:3}) // render this array.
         .exe(ctx);
     requestAnimationFrame(render);
 })();
