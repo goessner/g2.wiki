@@ -33,6 +33,29 @@ Another property of `ply` is `closed` which can have boolean values `true` and `
 ```
 ![ply Element](img/ply.png)
 
+`ply` is also a convenient method for traces or paths to be drawn.
+Just fill an array in the appropriate format and render it.
+```js
+const arr = []; // array to be filled
+let i = 0;      // iterator
+(function render() {
+    i+=1;
+    // Fill array with values
+    arr.push({x: Math.cos(i / 20) * 40, y: Math.sin(i / 20) * 40});
+    // If the array gets too large, we remove the first entry
+    if (arr.length > 150) {
+        arr.shift();
+    }
+    g2().del()
+        .clr()
+        .view({x: 75,y: 50})
+        .ply({pts:arr,fs:'red',ls:'blue',lw:3}) // render this array.
+        .exe(ctx);
+    requestAnimationFrame(render);
+})();
+```
+
+![ply Animation](img/ply.gif)
 
 ### Text
 [See the API Reference](https://github.com/goessner/g2/blob/master/docs/api/g2.core.md#g2+txt)
